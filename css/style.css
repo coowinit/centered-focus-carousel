@@ -1,0 +1,317 @@
+:root {
+  --page-bg: #fff;
+  --text-light: #fff;
+  --track: #a9a9a9;
+  --drag: #111;
+  --slide-width: 840px;
+  --slide-scale: 0.86;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--page-bg);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: #111;
+  background: var(--page-bg);
+  font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+main {
+  overflow: hidden;
+}
+
+.focus-carousel {
+  width: 100%;
+  padding: 62px 0 48px;
+  overflow: hidden;
+}
+
+.focus-swiper {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+  padding-bottom: 30px;
+}
+
+.focus-swiper .swiper-wrapper {
+  align-items: center;
+}
+
+.focus-swiper .swiper-slide {
+  position: relative;
+  width: var(--slide-width);
+  aspect-ratio: 16 / 9;
+  margin: 0 -18px;
+  transform: scale(var(--slide-scale));
+  transform-origin: center;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+.focus-swiper .swiper-slide-active {
+  transform: scale(1);
+  z-index: 2;
+}
+
+.focus-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  color: var(--text-light);
+  background: #1b1b1b;
+  text-decoration: none;
+}
+
+.focus-card::after {
+  content: "";
+  position: absolute;
+  inset: 42% 0 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.01) 0%,
+    rgba(0, 0, 0, 0.28) 38%,
+    rgba(0, 0, 0, 0.84) 100%
+  );
+}
+
+.focus-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.focus-card:hover img {
+  transform: scale(1.025);
+}
+
+.focus-card__content {
+  position: absolute;
+  right: 0;
+  bottom: 40px;
+  left: 0;
+  z-index: 2;
+  padding: 0 60px;
+}
+
+.focus-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.focus-card__meta time {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.focus-card h2 {
+  display: -webkit-box;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  overflow: hidden;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.focus-card:focus-visible {
+  outline: 3px solid #111;
+  outline-offset: 5px;
+}
+
+.focus-nav {
+  position: absolute;
+  top: calc((var(--slide-width) * 9 / 16) / 2);
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  width: 960px;
+  align-items: center;
+  justify-content: space-between;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.focus-nav__button {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #161616;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.focus-nav__button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+}
+
+.focus-nav__button:focus-visible {
+  outline: 3px solid #111;
+  outline-offset: 3px;
+}
+
+.focus-nav__button svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.focus-scrollbar.swiper-scrollbar-horizontal {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  width: min(620px, calc(100% - 80px));
+  height: 5px;
+  margin: 20px auto 0;
+  border-radius: 999px;
+  background: var(--track);
+}
+
+.focus-scrollbar .swiper-scrollbar-drag {
+  border-radius: inherit;
+  background: var(--drag);
+}
+
+@media (max-width: 1376px) {
+  :root {
+    --slide-width: 523px;
+  }
+
+  .focus-carousel {
+    padding-top: 48px;
+  }
+
+  .focus-swiper .swiper-slide {
+    margin-inline: -11px;
+  }
+
+  .focus-card__content {
+    bottom: 32px;
+    padding-inline: 32px;
+  }
+
+  .focus-card h2 {
+    font-size: 24px;
+  }
+
+  .focus-nav {
+    width: 680px;
+  }
+
+  .focus-nav__button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .focus-nav__button svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .focus-scrollbar.swiper-scrollbar-horizontal {
+    width: min(784px, calc(100% - 80px));
+  }
+}
+
+@media (max-width: 719px) {
+  :root {
+    --slide-width: calc(100vw - 40px);
+    --slide-scale: 0.857142;
+    --radius: 10px;
+  }
+
+  .focus-carousel {
+    padding: 28px 0 22px;
+  }
+
+  .focus-swiper {
+    padding-bottom: 20px;
+  }
+
+  .focus-swiper .swiper-slide {
+    margin-inline: -6px;
+  }
+
+  .focus-card__content {
+    bottom: 20px;
+    padding-inline: 20px;
+  }
+
+  .focus-card__meta {
+    gap: 10px;
+    margin-bottom: 4px;
+    font-size: 12px;
+  }
+
+  .focus-card h2 {
+    max-width: 100%;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.42;
+    letter-spacing: -0.015em;
+  }
+
+  .focus-nav {
+    top: calc((100vw - 40px) * 9 / 16 / 2);
+    width: calc(100% - 40px);
+  }
+
+  .focus-nav__button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .focus-scrollbar.swiper-scrollbar-horizontal {
+    width: calc(100% - 40px);
+    height: 5px;
+    margin-top: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .focus-swiper .swiper-slide,
+  .focus-card img,
+  .focus-nav__button {
+    transition: none;
+  }
+}

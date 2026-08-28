@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Swiper 居中焦点轮播：当前卡片放大、两侧卡片缩小露出，适合企业新闻、案例、产品和品牌内容展示。">
+  <title>Centered Focus Carousel</title>
+  <link rel="stylesheet" href="assets/vendor/swiper/swiper-bundle.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <section id="centered-focus-carousel" class="focus-carousel" aria-label="精选内容轮播">
+      <div class="swiper focus-swiper">
+        <div class="swiper-wrapper">
+          <article class="swiper-slide">
+            <a class="focus-card" href="#case-01" aria-label="查看案例：响应式企业官网架构升级">
+              <img src="images/01.svg" alt="响应式企业官网架构示意图" width="1600" height="900">
+              <div class="focus-card__content">
+                <div class="focus-card__meta">
+                  <span>案例</span>
+                  <time datetime="2026-08-28">2026.08.28</time>
+                </div>
+                <h2>响应式企业官网架构升级：从固定页面到可长期维护的组件体系</h2>
+              </div>
+            </a>
+          </article>
+
+          <article class="swiper-slide">
+            <a class="focus-card" href="#case-02" aria-label="查看案例：Swiper 内容展示组件">
+              <img src="images/02.svg" alt="Swiper 内容轮播组件示意图" width="1600" height="900">
+              <div class="focus-card__content">
+                <div class="focus-card__meta">
+                  <span>组件</span>
+                  <time datetime="2026-08-27">2026.08.27</time>
+                </div>
+                <h2>Swiper 内容展示组件：统一处理触摸滑动、导航与响应式布局</h2>
+              </div>
+            </a>
+          </article>
+
+          <article class="swiper-slide">
+            <a class="focus-card" href="#case-03" aria-label="查看案例：WordPress 企业内容模型">
+              <img src="images/03.svg" alt="WordPress 企业内容模型示意图" width="1600" height="900">
+              <div class="focus-card__content">
+                <div class="focus-card__meta">
+                  <span>开发</span>
+                  <time datetime="2026-08-26">2026.08.26</time>
+                </div>
+                <h2>WordPress 企业内容模型：产品、下载、FAQ 与分类信息的统一组织方式</h2>
+              </div>
+            </a>
+          </article>
+
+          <article class="swiper-slide">
+            <a class="focus-card" href="#case-04" aria-label="查看案例：前端效果实验室">
+              <img src="images/04.svg" alt="前端效果实验室示意图" width="1600" height="900">
+              <div class="focus-card__content">
+                <div class="focus-card__meta">
+                  <span>实验</span>
+                  <time datetime="2026-08-25">2026.08.25</time>
+                </div>
+                <h2>前端效果实验室：把常见网页动效拆成可以独立学习和复用的小项目</h2>
+              </div>
+            </a>
+          </article>
+
+          <article class="swiper-slide">
+            <a class="focus-card" href="#case-05" aria-label="查看案例：B2B 企业站内容展示">
+              <img src="images/05.svg" alt="B2B 企业站内容展示示意图" width="1600" height="900">
+              <div class="focus-card__content">
+                <div class="focus-card__meta">
+                  <span>设计</span>
+                  <time datetime="2026-08-24">2026.08.24</time>
+                </div>
+                <h2>B2B 企业站内容展示：用清晰的视觉层级突出重点产品与解决方案</h2>
+              </div>
+            </a>
+          </article>
+
+          <article class="swiper-slide">
+            <a class="focus-card" href="#case-06" aria-label="查看案例：轻量静态文档系统">
+              <img src="images/06.svg" alt="轻量静态文档系统示意图" width="1600" height="900">
+              <div class="focus-card__content">
+                <div class="focus-card__meta">
+                  <span>文档</span>
+                  <time datetime="2026-08-23">2026.08.23</time>
+                </div>
+                <h2>轻量静态文档系统：HTML 管理入口，Markdown 保存正文，降低维护成本</h2>
+              </div>
+            </a>
+          </article>
+        </div>
+
+        <div class="focus-nav">
+          <button class="focus-nav__button focus-nav__prev" type="button" aria-label="上一项">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg>
+          </button>
+          <button class="focus-nav__button focus-nav__next" type="button" aria-label="下一项">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div class="focus-scrollbar swiper-scrollbar" aria-label="轮播进度"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
